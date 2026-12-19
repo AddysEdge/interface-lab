@@ -1,3 +1,4 @@
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { OctagonAlert } from 'lucide-react'
 import Link from 'next/link';

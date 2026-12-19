@@ -1,3 +1,4 @@
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 export const metadata = {
 	title: 'Privacy Policy | Interface Lab',
 	description: 'Privacy Policy',

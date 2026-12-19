@@ -1,3 +1,4 @@
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import { Atoms as data } from '@/lib/conts'
 import ElementsList from '@/components/pages/ElementsList';
 

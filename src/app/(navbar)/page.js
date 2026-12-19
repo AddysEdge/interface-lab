@@ -1,3 +1,4 @@
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import FeaturesBento from '@/components/home/FeaturesBento';
 import AtomsMolecules from '@/components/home/AtomsMolecules';
 import CTA from '@/components/home/CTA';

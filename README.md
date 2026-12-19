@@ -2,18 +2,20 @@
 
 <div align="center">
 
-# 🧬 InterfaceLab ⚛️
+# InterfaceLab
 
 [![CI](https://github.com/AddysEdge/interface-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/AddysEdge/interface-lab/actions/workflows/ci.yml)
 
-### A community-driven platform for discovering, building, and sharing reusable UI components.
-
-Built for developers who want to find reusable UI patterns, preview them live, copy the source code, or publish their own components.
-
+### A community platform for discovering, building, and sharing reusable UI components.
 
 </div>
 
----
+> **Attribution.** InterfaceLab is a modified version of
+> [**Atomox**](https://github.com/cosmoart/Atomox) by [cosmoart](https://github.com/cosmoart),
+> licensed under the [Apache License 2.0](LICENSE). The application's features, UI and
+> server actions come from Atomox. This repository renames it and makes the changes listed
+> under [What this repository changed](#what-this-repository-changed). See [`NOTICE`](NOTICE)
+> for the upstream commit and the list of modified files.
 
 ## Overview
 
@@ -32,101 +34,64 @@ Captured from the generated production build in
 The component cards contain sample content. JavaScript, live authentication,
 database operations and publishing were not exercised by this static preview.
 
-InterfaceLab is a full-stack UI component-sharing platform where developers can discover and publish reusable frontend components built with **HTML, CSS, JavaScript, and Tailwind CSS**.
+---
 
-Instead of rebuilding common interface elements from scratch, developers can browse community-created components, preview them live, copy their source code, and integrate them into their own projects.
+## Features inherited from Atomox
 
-InterfaceLab also provides a complete creator workflow with authentication, profiles, component publishing, likes, comments, filtering, and live code previews.
+These features are implemented in the Atomox code this project is based on. Without a
+configured Clerk and Supabase backend, they have not been verified end to end here.
+
+* **Component library:** browse buttons, cards, forms, sections and other UI patterns, grouped as
+  *atoms* (small elements such as buttons, inputs and loaders) and *molecules* (larger patterns
+  such as forms, navigation and hero sections).
+* **Live preview:** components render in a sandboxed `iframe` before you use them.
+* **Code copying:** copy a component's HTML, CSS and JavaScript.
+* **Component creator:** a Monaco-based editor with a live preview.
+* **Search, filtering and sorting:** by keyword, styling approach (Tailwind CSS or plain CSS),
+  popularity or recency, with the state kept in the URL.
+* **Accounts and community:** Clerk sign-in, user profiles, likes, comments and threaded replies.
+* **Light and dark themes.**
+
+Stack: Next.js (App Router, server actions), React, Tailwind CSS, Clerk, Supabase, Monaco Editor.
+
+## What this repository changed
+
+Measured against Atomox commit `77fffe6`. The full file list is in [`NOTICE`](NOTICE).
+
+* **Stricter preview isolation.** All three preview frames (creator, editor and library
+  cards) no longer use `allow-same-origin`, so user-supplied scripts run in an opaque origin
+  instead of the application's origin. Library cards may navigate the top-level page only
+  after a user click (`allow-top-navigation-by-user-activation` instead of `allow-top-navigation`).
+* **Removed third-party tracking and promotion:** Google Analytics, the site-verification tag,
+  the advertising component, and sponsor and award links. The project was renamed and its
+  GitHub links repointed.
+* **Configurable image host:** remote component images are allowed only from the optional
+  `COMPONENT_IMAGE_HOST`, instead of a hard-coded CDN.
+* **CI and setup:** a GitHub Actions workflow (lint, production build, and a check of the
+  server-rendered homepage that captures the preview above), `.env.example`, and a
+  [setup and verification guide](docs/SETUP.md).
+* **Dependency maintenance:** pinned and updated dependencies.
+
+## Known limitations
+
+* **No database schema or Row Level Security (RLS) policies are included.** The server actions
+  require a signed-in Clerk user and filter deletes by that user's ID. Component and like rows
+  get the ID from the server, but comment rows do not set it in code, so they depend on a database
+  default that is not included. The Supabase key is a public (browser-safe) key, so ownership is
+  only enforced if the database's RLS policies enforce it, and those policies are not part of
+  this repository.
+* **The live integration is unverified.** Sign-in, publishing, likes, comments and
+  cross-user restrictions have not been tested against a configured backend.
+* **No automated tests** beyond lint, the production build and the homepage check.
+* The component insert copies client-supplied fields (the user fields are overwritten on the
+  server); a reviewed schema should constrain which columns a client may set.
+* The editor loads Monaco Editor from the jsDelivr CDN at runtime.
+* Some `npm audit` advisories can only be fixed with major upgrades (Next.js 16, zod 4); see
+  [PR #2](https://github.com/AddysEdge/interface-lab/pull/2).
 
 ---
 
-## ✨ Key Features
-
-* **Component Library** — Browse reusable buttons, cards, forms, sections, and other UI patterns.
-* **Live Preview** — View components rendered directly in the browser before using them.
-* **Code Copying** — Copy HTML, CSS, and JavaScript source code directly from a component page.
-* **Component Creator** — Build components using an integrated editor with real-time preview.
-* **Search & Filtering** — Search by keyword and filter components by styling approach.
-* **Sorting** — Discover components by popularity or recency.
-* **Authentication** — Sign in to publish and interact with community content.
-* **User Profiles** — View components created and liked by each user.
-* **Likes & Comments** — Interact with components through likes, comments, and threaded replies.
-* **Creator Attribution** — Link components back to their original design inspiration.
-* **Light & Dark Mode** — Full theme support throughout the application.
-
----
-
-## 🧠 How It Works
-
-### 1. Discover
-
-Users can browse the component library and search for UI elements that fit their project.
-
-### 2. Preview
-
-Every component can be rendered directly in the application so developers can inspect its appearance and behavior before using it.
-
-### 3. Copy
-
-Developers can access the component's HTML, CSS, and JavaScript and reuse it in their own applications.
-
-### 4. Create
-
-Authenticated users can build components through the built-in editor and preview their changes in real time.
-
-### 5. Publish
-
-Completed components can be submitted to the platform and made available to the rest of the community.
-
-### 6. Interact
-
-Users can like components, leave comments, reply to discussions, and build a profile around their contributions.
-
----
-
-## 🛠️ Technical Highlights
-
-* Built a reusable **component discovery and publishing workflow**.
-* Implemented **live component rendering** so users can preview frontend code directly inside the application.
-* Developed a **browser-based code editor** for creating and testing components.
-* Implemented **search, filtering, and sorting** for component discovery.
-* Built **authentication and user profile functionality**.
-* Added **likes, comments, and nested replies** to support community interaction.
-* Designed support for both **Tailwind CSS and traditional CSS components**.
-* Implemented **light and dark themes** across the application.
-* Created a responsive interface for browsing and viewing reusable UI components.
-
----
-
-## 🧩 Component Model
-
-InterfaceLab organizes reusable UI into two main categories:
-
-### Atoms
-
-Small, reusable interface elements such as:
-
-* Buttons
-* Inputs
-* Badges
-* Loaders
-* Icons
-
-### Molecules
-
-Larger UI patterns composed of multiple elements, such as:
-
-* Forms
-* Navigation sections
-* Cards
-* Hero sections
-* Content blocks
-
-This structure makes it easier to browse components based on their complexity and intended use.
-
----
-
-## ⚙️ Getting Started
+## Getting started
 
 ### 1. Clone the repository
 
@@ -168,74 +133,21 @@ npm run dev
 
 Open the local development URL shown in your terminal.
 
----
+### Checks
 
-## 💡 Engineering Challenges
-
-### Live Code Rendering
-
-One of the main technical challenges was allowing user-provided frontend code to be previewed dynamically while maintaining a usable development experience.
-
-The preview system needed to update as users edited their components and correctly render HTML, CSS, and JavaScript together.
-
-### Component Discovery
-
-As the component library grows, users need an efficient way to find useful UI elements.
-
-Search, filtering, and sorting were added to make the library easier to navigate based on keywords, styling approach, popularity, and recency.
-
-### Community Features
-
-InterfaceLab goes beyond simply displaying code snippets.
-
-Supporting user-generated content required designing workflows for:
-
-* Authentication
-* Publishing
-* Profiles
-* Likes
-* Comments
-* Replies
-* Attribution
-
-### Responsive UI
-
-Because the application itself is focused on frontend development, maintaining a polished and responsive interface across different screen sizes was an important part of the project.
+```bash
+npm run lint
+npm run build
+npm run preview:check   # after a build; needs a local Chrome (PREVIEW_BROWSER_CHANNEL=chrome)
+```
 
 ---
 
-## 🚀 Future Improvements
+## License
 
-* Add more advanced component categories and tags
-* Improve component search and ranking
-* Add component collections and bookmarks
-* Support additional frontend frameworks
-* Add stronger validation for submitted code
-* Improve preview isolation and sandboxing
-* Add automated component moderation
-* Add versioning for published components
-* Improve accessibility metadata
-* Add automated testing for user-submitted components
-* Expand creator analytics and profile statistics
-
----
-
-## 📜 License
-
-Distributed under the **Apache License 2.0**.
-
-See [`LICENSE`](./LICENSE) for details.
-
----
-
-<div align="center">
-
-### Build once. Share everywhere.
-
-**[Explore InterfaceLab](https://github.com/AddysEdge/interface-lab)**
-
-</div>
+Distributed under the **Apache License 2.0**, the license of the upstream Atomox project.
+See [`LICENSE`](./LICENSE) and [`NOTICE`](./NOTICE).
 
 <p align="right">
-  <a href="#top">⬆️ Back to top</a>
+  <a href="#top">Back to top</a>
 </p>

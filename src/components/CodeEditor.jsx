@@ -1,4 +1,5 @@
 "use client"
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import { Editor } from '@monaco-editor/react'
 import { emmetHTML, emmetCSS } from "emmet-monaco-es";
 import { useRef, useState } from 'react';

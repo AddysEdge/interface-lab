@@ -1,3 +1,4 @@
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import { ArrowRight, Github, Plus, Users } from 'lucide-react';
 // import BubbleIconsBackground from './Anima';
 import AnimatedIconsBackground from './Anima';

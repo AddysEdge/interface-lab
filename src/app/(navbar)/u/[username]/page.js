@@ -1,3 +1,4 @@
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import { currentUser } from '@clerk/nextjs/server'
 import { clerkClient } from '@/lib/clerkClient';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';

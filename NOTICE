@@ -1,0 +1,72 @@
+InterfaceLab
+https://github.com/AddysEdge/interface-lab
+
+InterfaceLab is a modified version of Atomox by cosmoart.
+
+  Atomox: https://github.com/cosmoart/Atomox
+  Author: cosmoart (https://github.com/cosmoart)
+  License: Apache License, Version 2.0 (see LICENSE in this repository)
+
+InterfaceLab was created by importing Atomox at upstream commit
+77fffe60a6c1d4d56e68e92eddb17dd1fc0ac929 (2026-06-10) and then modifying it.
+Atomox does not ship a NOTICE file, and its LICENSE contains no filled-in
+copyright line. Copyright in the original Atomox code remains with its author.
+"Atomox" is the upstream project's name; it is used here only to describe
+where this code came from.
+
+Modified files carry a header comment saying that they were modified. A file
+without that comment and not listed below is unchanged from Atomox.
+
+Files modified relative to the upstream commit:
+  .gitignore
+  README.md
+  next.config.mjs
+  package-lock.json
+  package.json
+  src/app/(navbar)/atoms/[atom]/[id]/page.js
+  src/app/(navbar)/atoms/[atom]/page.js
+  src/app/(navbar)/atoms/page.js
+  src/app/(navbar)/guidelines/page.js
+  src/app/(navbar)/molecules/[molecule]/[id]/page.js
+  src/app/(navbar)/molecules/[molecule]/page.js
+  src/app/(navbar)/molecules/page.js
+  src/app/(navbar)/page.js
+  src/app/(navbar)/privacy-policy/page.js
+  src/app/(navbar)/terms-of-service/page.js
+  src/app/(navbar)/u/[username]/page.js
+  src/app/create/Create.js
+  src/app/create/page.js
+  src/app/layout.js
+  src/assets/icons/FloatingIcons.js
+  src/components/CodeEditor.jsx
+  src/components/ElementCard.jsx
+  src/components/Footer.jsx
+  src/components/Header.jsx
+  src/components/StarOnGithub.jsx
+  src/components/home/CTA.jsx
+  src/components/home/ComponentsGrid.jsx
+  src/components/home/HeroSection.jsx
+  src/components/pages/Element.js
+  src/components/pages/Elements.js
+  src/components/pages/ElementsList.js
+  src/lib/conts.js
+
+Files added in this repository:
+  NOTICE
+  .env.example
+  .github/workflows/ci.yml
+  docs/SETUP.md
+  docs/assets/homepage.png
+  docs/assets/preview.json
+  scripts/preview.mjs
+
+Upstream files removed (sponsor link, advertising component, upstream README images):
+  .github/FUNDING.yml
+  readme/buttons.webp
+  readme/component.webp
+  readme/header.webp
+  readme/home.webp
+  readme/user.webp
+  src/components/Ad.jsx
+
+Later changes are recorded in this repository's Git history.
