@@ -1,3 +1,4 @@
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import Link from 'next/link'
 import { Atoms, Molecules } from '@/lib/conts'
 import Logo from '@/assets/icons/Logo';
@@ -19,6 +20,11 @@ export default function Footer () {
 						</Link>
 						<p className='max-w-md text-sm mt-2'>
 							A collaborative platform where developers and designers can share, explore, and give feedback on reusable web components.
+						</p>
+						<p className='max-w-md text-xs mt-2 text-zinc-600 dark:text-zinc-400'>
+							Based on{' '}
+							<a href='https://github.com/cosmoart/Atomox' target='_blank' rel='noopener noreferrer' className='underline'>Atomox</a>
+							{' '}by cosmoart, licensed under Apache-2.0.
 						</p>
 
 						<nav>

@@ -1,3 +1,4 @@
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import { ClerkProvider } from '@clerk/nextjs'
 import { Montserrat } from 'next/font/google'
 import { ThemeProvider } from '@/components/ThemeProvider'

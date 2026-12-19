@@ -1,4 +1,5 @@
 "use client"
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import StarOnGitHub from '@/components/StarOnGithub'

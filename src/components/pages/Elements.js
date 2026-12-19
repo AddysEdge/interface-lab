@@ -1,4 +1,5 @@
 'use client'
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 
 import { useEffect, useState, useTransition } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'

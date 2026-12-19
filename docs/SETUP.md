@@ -2,7 +2,8 @@
 
 ## Current scope
 
-Interface Lab contains the Next.js UI, server actions, editor and preview rendering.
+Interface Lab, a modified version of [Atomox](https://github.com/cosmoart/Atomox) (see `NOTICE`),
+contains the Next.js UI, server actions, editor and preview rendering.
 A working sign-in and publishing flow also requires your own Clerk and Supabase projects.
 
 The repository does not yet include a database migration or Row Level Security (RLS)

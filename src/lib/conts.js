@@ -1,3 +1,4 @@
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import { Shield, Code, Users, AlertTriangle, Star, Zap, FileText, Globe, Accessibility, Smartphone } from 'lucide-react';
 import { atomsIcons, moleculesIcons } from './icons'
 import { atomsCode, moleculesCode } from './exampleCode'

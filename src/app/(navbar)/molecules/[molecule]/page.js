@@ -1,3 +1,4 @@
+// Modified for InterfaceLab from Atomox by cosmoart (https://github.com/cosmoart/Atomox), Apache-2.0. See NOTICE.
 import { Molecules } from '@/lib/conts';
 import { notFound } from 'next/navigation'
 import Elements from '@/components/pages/Elements';
